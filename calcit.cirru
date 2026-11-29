@@ -189,9 +189,7 @@
         'ga3:from-v3-list $ %{} 'CodeEntry
           :doc "|convert from `[] x y z` to Geometric Algebra 3D tuple"
           :code $ quote $ defn ga3:from-v3-list (v3)
-            assert "|list of 3 numbers" $ and (list? v3)
-              &= 3 $ .len v3
-              every? v3 number?
+            assert "|list of 3 numbers" $ &= 3 $ .len v3
             Ga3 :ga3 0 (&list:nth v3 0) (&list:nth v3 1) (&list:nth v3 2) 0 0 0 0
           :examples $ []
           :schema $ quote $ Fn (List Number) (-> Ga3)
@@ -298,7 +296,6 @@
           :schema $ quote $ Fn Ga3 (-> Bool)
         'ga3:scale $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ga3:scale (a n)
-            assert "|accepts number" $ number? n
             match a $
               :ga3 s x y z xy yz zx xyz
               Ga3 :ga3 (&* s n) (&* x n) (&* y n) (&* z n) (&* xy n) (&* yz n) (&* zx n) (&* xyz n)
