@@ -1,16 +1,10 @@
 ## Geometric Algebra Arithmetic for Calcit
 
-使用者影响：候选 **0.0.32** 使用正式 Calcit CLI / `@calcit/procs` **0.61.0**。已发布的 **0.0.31** 配对 Calcit 0.60.1，**0.0.30** 配对 Calcit 0.58.2，**0.0.29** 配对 Calcit 0.58.1，**0.0.28** 配对 Calcit 0.58.0，**0.0.27** 配对 Calcit 0.57.0，**0.0.26** 配对 Calcit 0.53.0，**0.0.25** 配对 Calcit 0.52.0，**0.0.24** 配对 Calcit 0.51.0，**0.0.23** 配对 0.46.0，**0.0.22** 配对 Calcit 0.45.1，**0.0.21** 配对 0.44.0。
-消费者需同步工具链并重新生成 JS；旧工具链的消费者保留原精确 tag，旧 tag 不移动。
-候选不代表已有正式 tag。库仍属实验性质，不把升级视为数值算法稳定性或全部下游已验收的承诺。
+使用者影响：当前源码迁移到预发布 Calcit CLI / `@calcit/procs` **0.62.0-alpha.4**，尚未发布对应模块版本。已发布的 **0.0.32** 配对 Calcit 0.61.0；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
 
-Candidate **0.0.32** uses official Calcit and `@calcit/procs` **0.61.0**; published **0.0.31** pairs with 0.60.1, **0.0.30** pairs with 0.58.2, **0.0.29** pairs with 0.58.1, **0.0.28** pairs with 0.58.0, **0.0.27** pairs with 0.57.0, **0.0.26** pairs with 0.53.0, **0.0.25** pairs with 0.52.0, **0.0.24** pairs with Calcit 0.51.0, **0.0.23** with 0.46.0, **0.0.22** with 0.45.1 and **0.0.21** with 0.44.0.
-Align both tools and regenerate JavaScript; keep the original exact tag for older toolchains.
-The candidate is not published yet. The library remains experimental.
+Current source targets prerelease Calcit and `@calcit/procs` **0.62.0-alpha.4**; the matching module version is not yet released. Existing **0.0.32** uses Calcit 0.61.0. Regenerate JS after upgrading.
 
-本次同步版本配对；此前按 0.35.1 规范格式调整的 `Ga3Methods` 和 `V3Methods` 声明保持不变。Ga3/V3 身份、算术公式、惰性转发、原断言与容差保持原样。
-保留完整 strict、原附带算术/trait 套件与 native/JS 入口；不恢复质量基线或放宽预算。
-原开放方法反射结果仍按真实边界处理，不以不完整 union 或强转替代；一小时 npm 包龄门禁保持且无例外。
+Calcit 已移除 `&methods-of`。测试删除三处运行时方法名称反射断言，保留 `assert-traits`、通过 trait 调用的转换与算术结果比对；原数值公式、具名值及公开接口不变。完整 strict、原算术/trait 测试及 native/JS 入口均继续验证，不放宽类型门禁。
 
 ### 0.30.1 历史源码清理
 
