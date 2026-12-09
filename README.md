@@ -1,8 +1,8 @@
 ## Geometric Algebra Arithmetic for Calcit
 
-使用者影响：当前源码迁移到预发布 Calcit CLI / `@calcit/procs` **0.62.0-alpha.4**，尚未发布对应模块版本。已发布的 **0.0.32** 配对 Calcit 0.61.0；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
+使用者影响：候选模块 **0.0.33** 配对预发布 Calcit CLI / `@calcit/procs` **0.62.0-alpha.4**，尚未发布。已发布的 **0.0.32** 配对 Calcit 0.61.0；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
 
-Current source targets prerelease Calcit and `@calcit/procs` **0.62.0-alpha.4**; the matching module version is not yet released. Existing **0.0.32** uses Calcit 0.61.0. Regenerate JS after upgrading.
+Candidate module **0.0.33** targets prerelease Calcit and `@calcit/procs` **0.62.0-alpha.4** and is not yet released. Existing **0.0.32** uses Calcit 0.61.0. Regenerate JS after upgrading.
 
 Calcit 已移除 `&methods-of`。测试删除三处运行时方法名称反射断言，保留 `assert-traits`、通过 trait 调用的转换与算术结果比对；原数值公式、具名值及公开接口不变。完整 strict、原算术/trait 测试及 native/JS 入口均继续验证，不放宽类型门禁。
 
