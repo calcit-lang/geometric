@@ -3,32 +3,26 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |geometric
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'geometric.test/main!) (:mode :native) (:reload-fn 'geometric.test/reload!) (:target :native)
-      :feature-policy $ {}
+    {} (:init-fn 'geometric.test/main!) (:mode :native) (:reload-fn 'geometric.test/reload!) (:target :native)
       :modules $ []
-      :type-slots $ {}
   :files $ {}
     'geometric.core $ %{} 'FileEntry
       :defs $ {}
-        '%ga3-class $ %{} 'CodeEntry (:doc |)
+        '%ga3-class $ %{} 'CodeEntry
           :code $ quote $ def %ga3-class Ga3
-          :examples $ []
           :schema $ quote EnumDef
-        '%v3-class $ %{} 'CodeEntry (:doc |)
+        '%v3-class $ %{} 'CodeEntry
           :code $ quote $ def %v3-class V3
-          :examples $ []
           :schema $ quote EnumDef
-        'Ga3 $ %{} 'CodeEntry (:doc |)
+        'Ga3 $ %{} 'CodeEntry
           :code $ quote $ defenum Ga3
             :ga3 Number Number Number Number Number Number Number Number
             :impls Ga3Methods
-          :examples $ []
           :schema $ quote EnumDef
-        'Ga3Base $ %{} 'CodeEntry (:doc |)
+        'Ga3Base $ %{} 'CodeEntry
           :code $ quote $ def Ga3Base Ga3
-          :examples $ []
           :schema $ quote EnumDef
-        'Ga3Methods $ %{} 'CodeEntry (:doc |)
+        'Ga3Methods $ %{} 'CodeEntry
           :code $ quote $ deftrait Ga3Methods
             .add $ Fn geometric.core/Ga3 geometric.core/Ga3 $ -> geometric.core/Ga3
             .as-v3 $ Fn geometric.core/Ga3 $ -> geometric.core/V3
@@ -43,9 +37,8 @@
             .scalar? $ Fn geometric.core/Ga3 $ -> Bool
             .sub $ Fn geometric.core/Ga3 geometric.core/Ga3 $ -> geometric.core/Ga3
             .v3? $ Fn geometric.core/Ga3 $ -> Bool
-          :examples $ []
           :schema $ quote Trait
-        'Ga3MethodsImpl $ %{} 'CodeEntry (:doc |)
+        'Ga3MethodsImpl $ %{} 'CodeEntry
           :code $ quote $ defimpl Ga3 Ga3Methods
             .add $ fn (self next)
               fn-type $ Fn Ga3 Ga3 $ -> Ga3
@@ -86,23 +79,19 @@
             .v3? $ fn (self)
               fn-type $ Fn Ga3 $ -> Bool
               ga3:v3? self
-          :examples $ []
           :schema $ quote Impl
-        'V3 $ %{} 'CodeEntry (:doc |)
+        'V3 $ %{} 'CodeEntry
           :code $ quote $ defenum V3 (:v3 Number Number Number) (:impls V3Methods)
-          :examples $ []
           :schema $ quote EnumDef
-        'V3Base $ %{} 'CodeEntry (:doc |)
+        'V3Base $ %{} 'CodeEntry
           :code $ quote $ def V3Base V3
-          :examples $ []
           :schema $ quote EnumDef
-        'V3Methods $ %{} 'CodeEntry (:doc |)
+        'V3Methods $ %{} 'CodeEntry
           :code $ quote $ deftrait V3Methods
             .to-ga3 $ Fn geometric.core/V3 $ -> geometric.core/Ga3
             .to-list $ Fn geometric.core/V3 $ -> (List Number)
-          :examples $ []
           :schema $ quote Trait
-        'V3MethodsImpl $ %{} 'CodeEntry (:doc |)
+        'V3MethodsImpl $ %{} 'CodeEntry
           :code $ quote $ defimpl V3 V3Methods
             .to-ga3 $ fn (self)
               fn-type $ Fn V3 $ -> Ga3
@@ -112,30 +101,26 @@
               match self $
                 :v3 x y z
                 [] x y z
-          :examples $ []
           :schema $ quote Impl
-        'close? $ %{} 'CodeEntry (:doc |)
+        'close? $ %{} 'CodeEntry
           :code $ quote $ defn close? (x y)
             <
               abs $ - y x
               , 0.000000000000001
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Bool)
-        'ga3 $ %{} 'CodeEntry (:doc |)
+        'ga3 $ %{} 'CodeEntry
           :code $ quote $ defn ga3 (s x y z xy yz zx xyz)
             Ga3 :ga3 s x y z xy yz zx xyz
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number Number Number (-> Ga3)
-        'ga3:add $ %{} 'CodeEntry (:doc |)
+        'ga3:add $ %{} 'CodeEntry
           :code $ quote $ defn ga3:add (a b)
             match a $
               :ga3 as ax ay az axy ayz azx axyz
               match b $
                 :ga3 bs bx by bz bxy byz bzx bxyz
                 Ga3 :ga3 (&+ as bs) (&+ ax bx) (&+ ay by) (&+ az bz) (&+ axy bxy) (&+ ayz byz) (&+ azx bzx) (&+ axyz bxyz)
-          :examples $ []
           :schema $ quote $ Fn Ga3 Ga3 (-> Ga3)
-        'ga3:as-v3 $ %{} 'CodeEntry (:doc |)
+        'ga3:as-v3 $ %{} 'CodeEntry
           :code $ quote $ defn ga3:as-v3 (a)
             match a $
               :ga3 s x y z xy yz zx xyz
@@ -161,9 +146,8 @@
                   raise "|xyz field is 0"
                   , &unit
                 v3 x y z
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> V3)
-        'ga3:as-v3-list $ %{} 'CodeEntry (:doc |)
+        'ga3:as-v3-list $ %{} 'CodeEntry
           :code $ quote $ defn ga3:as-v3-list (a)
             match a $
               :ga3 s x y z xy yz zx xyz
@@ -189,10 +173,9 @@
                   raise "|xyz field is 0"
                   , &unit
                 [] x y z
-          :examples $ []
           :schema $ quote $ Fn Ga3
             -> $ List Number
-        'ga3:close? $ %{} 'CodeEntry (:doc |)
+        'ga3:close? $ %{} 'CodeEntry
           :code $ quote $ defn ga3:close? (a b)
             let
                 d $ ga3:sub a b
@@ -200,21 +183,18 @@
                 e 0.000000000000001
               and (< l e)
                 < (negate e) l
-          :examples $ []
           :schema $ quote $ Fn Ga3 Ga3 (-> Bool)
-        'ga3:conjugate $ %{} 'CodeEntry (:doc |)
+        'ga3:conjugate $ %{} 'CodeEntry
           :code $ quote $ defn ga3:conjugate (a)
             match a $
               :ga3 s x y z xy yz zx xyz
               Ga3 :ga3 s x y z (negate xy) (negate yz) (negate zx) (negate xyz)
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Ga3)
-        'ga3:from-v3 $ %{} 'CodeEntry (:doc |)
+        'ga3:from-v3 $ %{} 'CodeEntry
           :code $ quote $ defn ga3:from-v3 (v3)
             match v3 $
               :v3 x y z
               Ga3 :ga3 0 x y z 0 0 0 0
-          :examples $ []
           :schema $ quote $ Fn V3 (-> Ga3)
         'ga3:from-v3-list $ %{} 'CodeEntry
           :doc "|convert from `[] x y z` to Geometric Algebra 3D tuple"
@@ -224,26 +204,22 @@
               raise "|list of 3 numbers"
               , &unit
             Ga3 :ga3 0 (&list:nth v3 0) (&list:nth v3 1) (&list:nth v3 2) 0 0 0 0
-          :examples $ []
           :schema $ quote $ Fn (List Number) (-> Ga3)
-        'ga3:identity $ %{} 'CodeEntry (:doc |)
+        'ga3:identity $ %{} 'CodeEntry
           :code $ quote $ def ga3:identity
             Ga3 :ga3 1 0 0 0 0 0 0 0
-          :examples $ []
           :schema $ quote Ga3
-        'ga3:length $ %{} 'CodeEntry (:doc |)
+        'ga3:length $ %{} 'CodeEntry
           :code $ quote $ defn ga3:length (a)
             sqrt $ ga3:length-square a
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Number)
-        'ga3:length-square $ %{} 'CodeEntry (:doc |)
+        'ga3:length-square $ %{} 'CodeEntry
           :code $ quote $ defn ga3:length-square (a)
             match a $
               :ga3 s x y z xy yz zx xyz
               + (pow s 2) (pow x 2) (pow y 2) (pow z 2) (pow xy 2) (pow yz 2) (pow zx 2) (pow xyz 2)
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Number)
-        'ga3:multiply $ %{} 'CodeEntry (:doc |)
+        'ga3:multiply $ %{} 'CodeEntry
           :code $ quote $ defn ga3:multiply (a b)
             match a $
               :ga3 a:s a:x a:y a:z a:xy a:yz a:zx a:xyz
@@ -299,14 +275,12 @@
                       &* a:xyz b:y
                     next-xyz $ + (&* a:s b:xyz) (&* a:x b:yz) (&* a:y b:zx) (&* a:z b:xy) (&* a:xy b:z) (&* a:yz b:x) (&* a:zx b:y) (&* a:xyz b:s)
                   Ga3 :ga3 next-s next-x next-y next-z next-xy next-yz next-zx next-xyz
-          :examples $ []
           :schema $ quote $ Fn Ga3 Ga3 (-> Ga3)
-        'ga3:normalize $ %{} 'CodeEntry (:doc |)
+        'ga3:normalize $ %{} 'CodeEntry
           :code $ quote $ defn ga3:normalize (a)
             &let
               l $ ga3:length a
               ga3:scale a $ &/ 1 l
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Ga3)
         'ga3:reflect $ %{} 'CodeEntry
           :doc "|reflection formula from https://marctenbosch.com/quaternions/#h_13"
@@ -318,65 +292,55 @@
                   ga3:multiply (ga3:conjugate r0) a
                   , r0
                 , -1
-          :examples $ []
           :schema $ quote $ Fn Ga3 Ga3 (-> Ga3)
-        'ga3:scalar? $ %{} 'CodeEntry (:doc |)
+        'ga3:scalar? $ %{} 'CodeEntry
           :code $ quote $ defn ga3:scalar? (a)
             match a $
               :ga3 s x y z xy yz zx xyz
               and (&= 0 x) (&= 0 y) (&= 0 z) (&= 0 xy) (&= 0 yz) (&= 0 zx) (&= 0 xyz)
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Bool)
-        'ga3:scale $ %{} 'CodeEntry (:doc |)
+        'ga3:scale $ %{} 'CodeEntry
           :code $ quote $ defn ga3:scale (a n)
             match a $
               :ga3 s x y z xy yz zx xyz
               Ga3 :ga3 (&* s n) (&* x n) (&* y n) (&* z n) (&* xy n) (&* yz n) (&* zx n) (&* xyz n)
-          :examples $ []
           :schema $ quote $ Fn Ga3 Number (-> Ga3)
-        'ga3:sub $ %{} 'CodeEntry (:doc |)
+        'ga3:sub $ %{} 'CodeEntry
           :code $ quote $ defn ga3:sub (a b)
             match a $
               :ga3 as ax ay az axy ayz azx axyz
               match b $
                 :ga3 bs bx by bz bxy byz bzx bxyz
                 Ga3 :ga3 (&- as bs) (&- ax bx) (&- ay by) (&- az bz) (&- axy bxy) (&- ayz byz) (&- azx bzx) (&- axyz bxyz)
-          :examples $ []
           :schema $ quote $ Fn Ga3 Ga3 (-> Ga3)
-        'ga3:v3? $ %{} 'CodeEntry (:doc |)
+        'ga3:v3? $ %{} 'CodeEntry
           :code $ quote $ defn ga3:v3? (a)
             match a $
               :ga3 s x y z xy yz zx xyz
               and (&= 0 s) (&= 0 xy) (&= 0 yz) (&= 0 zx) (&= 0 xyz)
-          :examples $ []
           :schema $ quote $ Fn Ga3 (-> Bool)
-        'ga3:zero $ %{} 'CodeEntry (:doc |)
+        'ga3:zero $ %{} 'CodeEntry
           :code $ quote $ def ga3:zero
             Ga3 :ga3 0 0 0 0 0 0 0 0
-          :examples $ []
           :schema $ quote Ga3
-        'v3 $ %{} 'CodeEntry (:doc |)
+        'v3 $ %{} 'CodeEntry
           :code $ quote $ defn v3 (x y z) (V3 :v3 x y z)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> V3)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns geometric.core
-          :require $ geometric.schema :as schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns geometric.core $ :require (geometric.schema :as schema)
     'geometric.schema $ %{} 'FileEntry
       :defs $ {}
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns geometric.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns geometric.schema
     'geometric.test $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (run-tests)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (run-tests) (println |reloaded.)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'run-tests $ %{} 'CodeEntry (:doc |)
+        'run-tests $ %{} 'CodeEntry
           :code $ quote $ defn run-tests ()
             let
                 a $ ga3:from-v3 $ v3 0 0 0
@@ -448,11 +412,10 @@
                 assert-traits g2 Ga3Methods
                 assert= direct-add $ &trait-call Ga3Methods :add g1 g2
                 assert= direct-multiply $ &trait-call Ga3Methods :multiply g1 g2
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
           :tests $ [] $ %{} 'TestEntry (:name |arithmetic-and-traits)
             :code $ quote $ run-tests
             :tags $ #{} :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns geometric.test
-          :require $ geometric.core :refer $ ga3:add ga3:zero ga3:identity ga3:sub ga3:length ga3:multiply ga3:conjugate ga3:normalize ga3:scale ga3:scalar? ga3:v3? ga3:from-v3 ga3:as-v3 ga3:reflect ga3:close? ga3:from-v3-list ga3:as-v3-list close? ga3 v3 Ga3Methods V3Methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns geometric.test $ :require
+          geometric.core :refer $ ga3:add ga3:zero ga3:identity ga3:sub ga3:length ga3:multiply ga3:conjugate ga3:normalize ga3:scale ga3:scalar? ga3:v3? ga3:from-v3 ga3:as-v3 ga3:reflect ga3:close? ga3:from-v3-list ga3:as-v3-list close? ga3 v3 Ga3Methods V3Methods
