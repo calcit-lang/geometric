@@ -1,8 +1,8 @@
 ## Geometric Algebra Arithmetic for Calcit
 
-使用者影响：候选模块 **0.0.33** 配对预发布 Calcit CLI / `@calcit/procs` **0.62.0-alpha.5**，尚未发布。已发布的 **0.0.32** 配对 Calcit 0.61.0；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
+使用者影响：当前源码已验证配对正式 Calcit CLI / `@calcit/procs` **0.74.4**，全部定义与测试通过 `--static-core` 校验，并支持 Native + JavaScript + WASM/WASI 多后端测试（`calcit test --backend native,js,wasm --require-match`）。已发布的 **0.0.42** 配对 Calcit 0.69.5；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
 
-Candidate module **0.0.33** targets prerelease Calcit and `@calcit/procs` **0.62.0-alpha.5** and is not yet released. Existing **0.0.32** uses Calcit 0.61.0. Regenerate JS after upgrading.
+Current source is verified against formal Calcit and `@calcit/procs` **0.74.4** with full `--static-core` compliance and Native + JavaScript + WASM/WASI backend test coverage (`calcit test --backend native,js,wasm --require-match`). Existing **0.0.42** targets Calcit 0.69.5. Regenerate JS after upgrading.
 
 Calcit 已移除 `&methods-of`。测试删除三处运行时方法名称反射断言，保留 `assert-traits`、通过 trait 调用的转换与算术结果比对；原数值公式、具名值及公开接口不变。完整 strict、原算术/trait 测试及 native/JS 入口均继续验证，不放宽类型门禁。
 
@@ -87,9 +87,10 @@ yarn install --immutable
 caps verify --toolchain
 calcit calcit.cirru edit format
 git diff --exit-code -- calcit.cirru
-calcit calcit.cirru --check-only --all-defs
+calcit calcit.cirru --check-only --all-defs --include-tests --static-core
+calcit calcit.cirru --check-only --ns geometric.core --static-core --summary-only
 calcit calcit.cirru fix --workflow strict --verify
-calcit calcit.cirru test --require-match
+calcit calcit.cirru test --backend native,js,wasm --require-match
 calcit calcit.cirru
 calcit calcit.cirru js
 node ./main.mjs

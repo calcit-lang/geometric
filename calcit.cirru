@@ -140,11 +140,26 @@
             match a $
               :ga3 s x y z xy yz zx xyz
               do
-                assert "|s field is 0" $ close? 0 s
-                assert "|xy field is 0" $ close? 0 xy
-                assert "|yz field is 0" $ close? 0 yz
-                assert "|zx field is 0" $ close? 0 zx
-                assert "|xyz field is 0" $ close? 0 xyz
+                if
+                  not $ close? 0 s
+                  raise "|s field is 0"
+                  , &unit
+                if
+                  not $ close? 0 xy
+                  raise "|xy field is 0"
+                  , &unit
+                if
+                  not $ close? 0 yz
+                  raise "|yz field is 0"
+                  , &unit
+                if
+                  not $ close? 0 zx
+                  raise "|zx field is 0"
+                  , &unit
+                if
+                  not $ close? 0 xyz
+                  raise "|xyz field is 0"
+                  , &unit
                 v3 x y z
           :examples $ []
           :schema $ quote $ Fn Ga3 (-> V3)
@@ -153,11 +168,26 @@
             match a $
               :ga3 s x y z xy yz zx xyz
               do
-                assert "|s field is 0" $ &= 0 s
-                assert "|xy field is 0" $ &= 0 xy
-                assert "|yz field is 0" $ &= 0 yz
-                assert "|zx field is 0" $ &= 0 zx
-                assert "|xyz field is 0" $ &= 0 xyz
+                if
+                  not $ &= 0 s
+                  raise "|s field is 0"
+                  , &unit
+                if
+                  not $ &= 0 xy
+                  raise "|xy field is 0"
+                  , &unit
+                if
+                  not $ &= 0 yz
+                  raise "|yz field is 0"
+                  , &unit
+                if
+                  not $ &= 0 zx
+                  raise "|zx field is 0"
+                  , &unit
+                if
+                  not $ &= 0 xyz
+                  raise "|xyz field is 0"
+                  , &unit
                 [] x y z
           :examples $ []
           :schema $ quote $ Fn Ga3
@@ -189,7 +219,10 @@
         'ga3:from-v3-list $ %{} 'CodeEntry
           :doc "|convert from `[] x y z` to Geometric Algebra 3D tuple"
           :code $ quote $ defn ga3:from-v3-list (v3)
-            assert "|list of 3 numbers" $ &= 3 $ .len v3
+            if
+              not $ &= 3 $ .len v3
+              raise "|list of 3 numbers"
+              , &unit
             Ga3 :ga3 0 (&list:nth v3 0) (&list:nth v3 1) (&list:nth v3 2) 0 0 0 0
           :examples $ []
           :schema $ quote $ Fn (List Number) (-> Ga3)
@@ -344,24 +377,24 @@
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
         'run-tests $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn run-tests () "|create values"
+          :code $ quote $ defn run-tests ()
             let
                 a $ ga3:from-v3 $ v3 0 0 0
                 b $ ga3:from-v3 $ v3 1 2 3
-              is $ &= a ga3:zero
-              is $ &= ga3:identity $ ga3 1 0 0 0 0 0 0 0
-              is $ &= b $ ga3 0 1 2 3 0 0 0 0
-              is $ &=
+              assert= a ga3:zero
+              assert= ga3:identity $ ga3 1 0 0 0 0 0 0 0
+              assert= b $ ga3 0 1 2 3 0 0 0 0
+              assert=
                 ga3:add
                   ga3:from-v3 $ v3 1 2 3
                   ga3:from-v3 $ v3 3 4 5
                 ga3:from-v3 $ v3 4 6 8
-              is $ &=
+              assert=
                 ga3:add
                   ga3 1 2 3 4 5 6 7 8
                   ga3 1 2 3 4 5 6 7 8
                 ga3 2 4 6 8 10 12 14 16
-              is $ &=
+              assert=
                 ga3:multiply
                   ga3:from-v3 $ v3 0 1 0
                   ga3:from-v3 $ v3 0 0 0
@@ -371,54 +404,50 @@
                   v $ ga3:from-v3 $ v3 4 5 6
                   uv $ ga3:multiply u v
                   vu $ ga3:multiply v u
-                is $ &= true $ ga3:scalar? (ga3:add uv vu)
-                is $ close?
+                assert= true $ ga3:scalar? $ ga3:add uv vu
+                assert= true $ close?
                   ga3:length $ ga3:normalize $ ga3:from-v3 (v3 4 5 6)
                   , 1
-              is $ &=
+              assert=
                 ga3:scale
                   ga3:from-v3 $ v3 1 2 3
                   , 4
                 ga3:from-v3 $ v3 4 8 12
-              is $ &= true $ ga3:v3?
-                ga3:from-v3 $ v3 4 8 12
-            , |convert
-              is $ &=
-                ga3:from-v3-list $ [] 1 2 3
-                ga3:from-v3 $ v3 1 2 3
+              assert= true $ ga3:v3? $ ga3:from-v3 (v3 4 8 12)
+            assert=
+              ga3:from-v3-list $ [] 1 2 3
+              ga3:from-v3 $ v3 1 2 3
+            let
+                d $ ga3 0 2 3 4 0 0 0 0
+              assert= (ga3:as-v3 d) (v3 2 3 4)
+              assert= (ga3:as-v3-list d) ([] 2 3 4)
+            assert=
+              ga3:reflect
+                ga3:from-v3 $ v3 1 0 0
+                ga3:from-v3 $ v3 0 1 0
+              ga3:from-v3 $ v3 1 0 0
+            assert= true $ ga3:close?
+              ga3:reflect
+                ga3:from-v3 $ v3 1 0 0
+                ga3:from-v3 $ v3
+                  * 0.5 $ sqrt 2
+                  * 0.5 $ sqrt 2
+                  , 0
+              ga3:from-v3 $ v3 0 -1 0
+            let
+                v1 $ v3 1 2 3
+                v2 $ v3 4 5 6
+                direct-add $ ga3:add (ga3:from-v3 v1) (ga3:from-v3 v2)
+                direct-multiply $ ga3:multiply (ga3:from-v3 v1) (ga3:from-v3 v2)
+              assert-traits v1 V3Methods
+              assert-traits v2 V3Methods
               let
-                  d $ ga3 0 2 3 4 0 0 0 0
-                is $ &= (ga3:as-v3 d) (v3 2 3 4)
-                is $ &= (ga3:as-v3-list d) ([] 2 3 4)
-              , |rotor
-                is $ &=
-                  ga3:reflect
-                    ga3:from-v3 $ v3 1 0 0
-                    ga3:from-v3 $ v3 0 1 0
-                  ga3:from-v3 $ v3 1 0 0
-                is $ ga3:close?
-                  ga3:reflect
-                    ga3:from-v3 $ v3 1 0 0
-                    ga3:from-v3 $ v3
-                      * 0.5 $ sqrt 2
-                      * 0.5 $ sqrt 2
-                      , 0
-                  ga3:from-v3 $ v3 0 -1 0
-                , |add-with-class
-                  let
-                      v1 $ v3 1 2 3
-                      v2 $ v3 4 5 6
-                      direct-add $ ga3:add (ga3:from-v3 v1) (ga3:from-v3 v2)
-                      direct-multiply $ ga3:multiply (ga3:from-v3 v1) (ga3:from-v3 v2)
-                    assert-traits v1 V3Methods
-                    assert-traits v2 V3Methods
-                    let
-                        g1 $ &trait-call V3Methods :to-ga3 v1
-                        g2 $ &trait-call V3Methods :to-ga3 v2
-                      assert-traits g1 Ga3Methods
-                      assert-traits g2 Ga3Methods
-                      is $ &= direct-add $ &trait-call Ga3Methods :add g1 g2
-                      is $ &= direct-multiply $ &trait-call Ga3Methods :multiply g1 g2
+                  g1 $ &trait-call V3Methods :to-ga3 v1
+                  g2 $ &trait-call V3Methods :to-ga3 v2
+                assert-traits g1 Ga3Methods
+                assert-traits g2 Ga3Methods
+                assert= direct-add $ &trait-call Ga3Methods :add g1 g2
+                assert= direct-multiply $ &trait-call Ga3Methods :multiply g1 g2
           :examples $ []
           :schema $ quote $ Fn (-> Unit)
           :tests $ [] $ %{} 'TestEntry (:name |arithmetic-and-traits)
@@ -426,6 +455,4 @@
             :tags $ #{} :unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns geometric.test
-          :require
-            calcit.test :refer $ is
-            geometric.core :refer $ ga3:add ga3:zero ga3:identity ga3:sub ga3:length ga3:multiply ga3:conjugate ga3:normalize ga3:scale ga3:scalar? ga3:v3? ga3:from-v3 ga3:as-v3 ga3:reflect ga3:close? ga3:from-v3-list ga3:as-v3-list close? ga3 v3 Ga3Methods V3Methods
+          :require $ geometric.core :refer $ ga3:add ga3:zero ga3:identity ga3:sub ga3:length ga3:multiply ga3:conjugate ga3:normalize ga3:scale ga3:scalar? ga3:v3? ga3:from-v3 ga3:as-v3 ga3:reflect ga3:close? ga3:from-v3-list ga3:as-v3-list close? ga3 v3 Ga3Methods V3Methods
