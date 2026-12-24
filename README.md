@@ -1,6 +1,6 @@
 ## Geometric Algebra Arithmetic for Calcit
 
-在线浏览源码：[Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/geometric)。
+在线浏览源码：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/geometric" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>。
 
 使用者影响：当前源码已验证配对正式 Calcit CLI / `@calcit/procs` **0.74.4**，全部定义与测试通过 `--static-core` 校验，并支持 Native + JavaScript + WASM/WASI 多后端测试（`calcit test --backend native,js,wasm --require-match`）。已发布的 **0.0.42** 配对 Calcit 0.69.5；旧版本使用者可继续固定对应 tag。升级后需要重新生成 JS；本库仍属实验性质。
 
