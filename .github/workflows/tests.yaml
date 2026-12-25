@@ -10,7 +10,13 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  check:
+    uses: calcit-lang/setup-calcit/.github/workflows/check-module.yml@v1.6.1
+    with:
+      entries: default
+      check-tests: true
+
+  verify-backends:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -41,16 +47,12 @@ jobs:
         yarn install --immutable
         caps verify --toolchain
 
-    - name: "validate Calcit"
+    - name: "strict & static-core checks"
       run: |
         set -euo pipefail
-        calcit calcit.cirru edit format
-        git diff --exit-code --quiet -- calcit.cirru
         calcit calcit.cirru --check-only --all-defs --include-tests --static-core --format json
         calcit calcit.cirru --check-only --ns geometric.core --static-core --summary-only --format json
         calcit calcit.cirru fix --workflow strict --verify --format json | jq -e 'if .data.workflow.status == "passed" and .diagnostics == [] then true else ., false end'
-        calcit calcit.cirru test --backend native,js,wasm --require-match
-        calcit calcit.cirru
 
     - name: "test JavaScript"
       run: |
@@ -59,4 +61,7 @@ jobs:
         node ./main.mjs
 
     - name: Replay definition tests on native, JavaScript, and WASM
-      run: calcit calcit.cirru test --entry default --backend native,js,wasm --require-match
+      run: |
+        set -euo pipefail
+        calcit calcit.cirru test --backend native,js,wasm --require-match
+        calcit calcit.cirru test --entry default --backend native,js,wasm --require-match
